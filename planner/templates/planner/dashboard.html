@@ -1,0 +1,22 @@
+<h2>Projects</h2>
+<ul>
+  {% for project in projects %}
+    <li>{{ project.name }} - {{ project.description }} - {{ project.due_date }}</li>
+  {% empty %}
+    <li>No projects yet.</li>
+  {% endfor %}
+</ul>
+
+<h2>Tasks</h2>
+<ul>
+  {% for task in tasks %}
+    <li>{{ task.title }} - {{ task.description }} - {{ task.due_date }} - {{ task.status }}</li>
+  {% empty %}
+    <li>No tasks yet.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'project_add' %}">Add New Project</a>
+<a href="{% url 'task_add' %}">Add New Task</a>
+<a href="{% url 'logout' %}">Logout</a>
+
